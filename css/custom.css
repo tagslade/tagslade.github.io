@@ -1,0 +1,163 @@
+/* Dark, minimal overrides for the Start Bootstrap Resume theme */
+:root {
+  --bg: #111315;
+  --bg-side: #0b0c0e;
+  --surface: #181b1f;
+  --line: #262a30;
+  --text: #e8eaed;
+  --muted: #a3a9b1;
+  --accent: #6fc2b0;
+  --bs-primary: #6fc2b0;
+  --bs-primary-rgb: 111, 194, 176;
+  --bs-body-bg: #111315;
+  --bs-body-color: #e8eaed;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--muted);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3,
+.subheading, #sideNav .navbar-nav .nav-item .nav-link {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { color: var(--text); text-transform: none; }
+
+h1 {
+  font-size: clamp(2.6rem, 7vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subheading {
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.text-accent { color: var(--accent); }
+
+a { color: var(--accent); }
+a:hover { color: #9fdccd; }
+
+hr { border-color: var(--line); opacity: 1; }
+
+/* Sidebar */
+#sideNav {
+  background-color: var(--bg-side);
+  border-right: 1px solid var(--line);
+}
+#sideNav .navbar-brand { color: var(--text); font-weight: 700; }
+#sideNav .navbar-nav .nav-item .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+#sideNav .navbar-nav .nav-item .nav-link:hover,
+#sideNav .navbar-nav .nav-item .nav-link.active { color: var(--accent); }
+#sideNav .navbar-toggler:focus { outline-color: var(--accent); box-shadow: none; }
+
+.monogram {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  background: var(--surface);
+}
+
+@media (min-width: 992px) {
+  .monogram { display: flex !important; }
+}
+
+/* Résumé items */
+.resume-item {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.resume-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.resume-bullets {
+  padding-left: 1.1rem;
+  margin-bottom: 0;
+}
+.resume-bullets li { margin-bottom: 0.35rem; }
+.resume-bullets li::marker { color: var(--accent); }
+
+.date {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .date { margin-left: 2rem; }
+}
+
+/* Social + skills */
+.social-icons .social-icon {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+.social-icons .social-icon:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.dev-icons { color: var(--text); font-size: 2.5rem; }
+.dev-icons .list-inline-item { margin-right: 1.25rem; }
+.skill-labels { font-size: 0.9rem; }
+.fa-ul .fa-li { color: var(--accent); }
+.fa-ul li { margin-bottom: 0.4rem; color: var(--text); }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* Interests */
+.interest-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.interest-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+.interest-list li svg,
+.interest-list li i { color: var(--accent); }

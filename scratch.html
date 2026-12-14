@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A beginner's guide to rock climbing: how to get started, gear, grades, photos, video, and data.">
+    <title>Rock Climbing | Taggart McCullough</title>
+    <!-- Google Fonts (this page uses no frameworks or theme files) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <!-- My hand-written stylesheet -->
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<!-- REQUIREMENT 5: Custom background color / background image (set on body in scratch.css) -->
+<body>
+
+    <!-- REQUIREMENT (CSS divs #1): Header div, positioned and styled with #site-header in scratch.css -->
+    <!-- REQUIREMENT 4: On-page anchor target ("Back to top" links point to #top) -->
+    <div id="site-header">
+        <div class="header-inner" id="top">
+            <p class="eyebrow">A beginner's guide</p>
+            <h1>Rock Climbing</h1>
+            <p class="tagline">Chalk, rope, sandstone, and the problem-solving that keeps you coming back to the wall.</p>
+
+            <!-- REQUIREMENT 4: On-page anchors: table of contents linking to section ids -->
+            <nav class="toc" aria-label="Table of contents">
+                <h2 class="toc-title">On this page</h2>
+                <ul>
+                    <li><a href="#why-climb">Why Climb</a></li>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#grades">Grades</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#data">Data</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="page-grid">
+
+        <!-- REQUIREMENT (CSS divs #2): Main content div, positioned and styled with #main-content in scratch.css -->
+        <div id="main-content">
+
+            <section id="why-climb" class="card">
+                <h2>Why Climb?</h2>
+                <!-- REQUIREMENT 2: One of my own images, with alt text -->
+                <figure class="feature-photo">
+                    <img src="images/climbing4.jpg" alt="Climber with a green chalk bag reaching for holds on a featured red sandstone wall under a blue sky">
+                    <figcaption>Reading the rock on a red sandstone route.</figcaption>
+                </figure>
+                <p>Climbing is a full-body puzzle. Every route asks a question: where do your hands go, where do your feet go, and how do you move your weight between them without wasting energy? Strength helps, but balance, footwork, and patience matter just as much.</p>
+                <p>It is also social. Roped climbing takes two people, a climber and a belayer, and you learn quickly to trust your partner and communicate clearly.</p>
+            </section>
+
+            <section id="getting-started" class="card">
+                <h2>Getting Started</h2>
+                <p>Here is a simple path from your first gym visit to your first day outside, with the gear you need at each step.</p>
+                <!-- REQUIREMENT 1: An unordered list nested inside an ordered list -->
+                <ol class="steps">
+                    <li>
+                        <strong>Start at an indoor climbing gym.</strong> Bouldering (short walls, no rope, thick pads) is the easiest way to begin.
+                        <ul>
+                            <li>Rental climbing shoes</li>
+                            <li>Chalk bag and chalk</li>
+                            <li>Comfortable clothes you can stretch in</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Take an intro or belay class.</strong> Learn to tie in, belay, and give clear commands so you can climb taller roped walls.
+                        <ul>
+                            <li>Harness</li>
+                            <li>Belay device</li>
+                            <li>Locking carabiner</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Buy your own shoes and climb consistently.</strong> Two or three sessions a week builds technique and finger strength faster than anything else.
+                        <ul>
+                            <li>Snug-fitting climbing shoes</li>
+                            <li>Climbing tape for sore fingers</li>
+                            <li>A water bottle and a snack</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Head outside with experienced partners or a guide.</strong> Real rock brings new skills: reading natural features, cleaning anchors, and following crag rules.
+                        <ul>
+                            <li>Helmet</li>
+                            <li>Dynamic rope and quickdraws</li>
+                            <li>Guidebook or app for the area</li>
+                            <li>Layers, sunscreen, and a first-aid kit</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p class="back-to-top"><a href="#top">↑ Back to top</a></p>
+            </section>
+
+            <section id="grades" class="card">
+                <h2>How Grades Work</h2>
+                <p>Climbs are rated by difficulty so you can pick routes that match your level.</p>
+                <div class="grade-row">
+                    <div class="grade-box">
+                        <h3>Bouldering: V-Scale</h3>
+                        <p>Starts at <strong>V0</strong> (beginner) and climbs past <strong>V10</strong>. Most new climbers spend their first months between V0 and V3.</p>
+                    </div>
+                    <div class="grade-box">
+                        <h3>Roped: Yosemite Decimal System</h3>
+                        <p>Technical routes run from <strong>5.5</strong> up to <strong>5.15</strong>. Above 5.10, letters (a–d) split each grade into finer steps.</p>
+                    </div>
+                </div>
+                <p>Want to test yourself? My <a href="app.html">limb-by-limb climbing game</a> uses V-grades for its routes.</p>
+            </section>
+
+            <section id="video" class="card">
+                <h2>Watch: Climbing in Action</h2>
+                <!-- REQUIREMENT 3: Embedded YouTube video using my iframe code -->
+                <div class="video-frame">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/WeUoLWiVH8U?si=7FxLfAWs9SWhKStj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="back-to-top"><a href="#top">↑ Back to top</a></p>
+            </section>
+
+            <section id="gallery" class="card">
+                <h2>Gallery</h2>
+                <!-- REQUIREMENT 2 (continued): More of my own images, each with alt text -->
+                <div class="gallery">
+                    <figure>
+                        <img src="images/climbing1.jpg" alt="Climber leading up a crack on a pale rock face beneath a deep blue sky" loading="lazy">
+                        <figcaption>Following a crack line.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/climbing2.jpg" alt="Climber in a dark hoodie on a rope, working up a tall gray cliff streaked with orange" loading="lazy">
+                        <figcaption>On a tall gray wall.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/climbing3.jpg" alt="Climber high on a red sandstone wall while a belayer manages the rope from the base" loading="lazy">
+                        <figcaption>Climber and belayer working together.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/climbing5.jpg" alt="Person lying on a rock ledge that juts out over a steep, forested canyon" loading="lazy">
+                        <figcaption>Taking in the view from a ledge.</figcaption>
+                    </figure>
+                </div>
+                <p class="back-to-top"><a href="#top">↑ Back to top</a></p>
+            </section>
+
+        </div>
+
+        <!-- REQUIREMENT (CSS divs #3): Sidebar div, positioned and styled with #sidebar in scratch.css -->
+        <div id="sidebar">
+            <div class="side-box">
+                <h2>Climbing Lingo</h2>
+                <dl class="lingo">
+                    <dt>Beta</dt>
+                    <dd>Information about how to do a climb.</dd>
+                    <dt>Crux</dt>
+                    <dd>The hardest move or section of a route.</dd>
+                    <dt>Send</dt>
+                    <dd>To climb a route from bottom to top without falling.</dd>
+                    <dt>Jug</dt>
+                    <dd>A big, deep hold that is easy to grab.</dd>
+                    <dt>Crimp</dt>
+                    <dd>A small edge you hold with your fingertips.</dd>
+                    <dt>Sloper</dt>
+                    <dd>A rounded hold that relies on friction and an open hand.</dd>
+                </dl>
+            </div>
+            <div class="side-box">
+                <h2>More From Me</h2>
+                <ul class="side-links">
+                    <!-- REQUIREMENT 7: Link back to my professional page -->
+                    <li><a href="index.html">My Résumé</a></li>
+                    <!-- REQUIREMENT 8: Link to my web app -->
+                    <li><a href="app.html">Play the Climbing Game</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REQUIREMENT 6: Live, interactive embedded Tableau Public visualization (in its own full-width, scrollable div) -->
+    <div id="data" class="data-section">
+        <div class="data-intro">
+            <h2>Data: Rock Climbing &amp; Wellness</h2>
+            <p>An interactive Tableau Public dashboard. Hover over the charts for details. On a small screen, scroll sideways to see the whole dashboard.</p>
+        </div>
+        <div class="viz-scroll">
+            <div class='tableauPlaceholder' id='viz1797220229301' style='position: relative'><noscript><a href='#'><img alt='Dashboard 2 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ro&#47;RockClimbingWellness&#47;Dashboard2&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='RockClimbingWellness&#47;Dashboard2' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ro&#47;RockClimbingWellness&#47;Dashboard2&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797220229301');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='2227px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        </div>
+        <p class="back-to-top"><a href="#top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Footer div, styled with #site-footer in scratch.css -->
+    <div id="site-footer">
+        <p>
+            <!-- REQUIREMENT 7 (also in footer): Link back to my professional page -->
+            <a href="index.html">Résumé</a>
+            <span aria-hidden="true">·</span>
+            <!-- REQUIREMENT 8 (also in footer): Link to my web app -->
+            <a href="app.html">Climbing Game</a>
+            <span aria-hidden="true">·</span>
+            <a href="#top">Back to top</a>
+        </p>
+        <p class="small">Built from scratch by Taggart McCullough. Photos are my own.</p>
+    </div>
+
+</body>
+</html>

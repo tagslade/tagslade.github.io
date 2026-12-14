@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send It: a limb-by-limb rock climbing game. Move one hand or foot at a time and get both hands on the top hold.">
+<title>Send It | Limb-by-Limb Climbing Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #111315;
+    --surface: #181b1f;
+    --surface-2: #1f2328;
+    --line: #2a2f35;
+    --text: #e8eaed;
+    --muted: #a3a9b1;
+    --accent: #6fc2b0;
+    --danger: #e5675b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+a { color: var(--accent); }
+button { font: inherit; }
+
+.app {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    grid-template-areas: "panel stage" "howto stage";
+    grid-template-rows: auto 1fr;
+    gap: 0 28px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+}
+.panel { grid-area: panel; }
+.howto { grid-area: howto; }
+.stage { grid-area: stage; display: flex; justify-content: center; align-items: flex-start; }
+
+.back { display: inline-block; font-size: 0.9rem; text-decoration: none; margin-bottom: 18px; }
+.back:hover { text-decoration: underline; }
+h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; margin: 0; line-height: 1.1; }
+.sub { color: var(--muted); margin: 6px 0 20px; }
+
+.label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 8px;
+}
+.grades { display: flex; gap: 8px; margin-bottom: 20px; }
+.grade-btn {
+    flex: 1; padding: 9px 0; border-radius: 10px; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line);
+    font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.grade-btn small { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+.grade-btn .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.grade-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.grade-btn:hover { border-color: #3a4048; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .v { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+.best { font-size: 0.85rem; color: var(--muted); margin: -6px 0 16px; }
+
+.stamina-head { display: flex; justify-content: space-between; align-items: baseline; }
+.stamina-head .tag { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+.bar { height: 12px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin-bottom: 16px; }
+.bar-fill { height: 100%; width: 100%; background: var(--accent); border-radius: 99px; transition: background-color 0.3s; }
+
+.status {
+    min-height: 3.2em; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface); border-left: 3px solid var(--accent); font-size: 0.92rem;
+}
+.status.warn { border-left-color: var(--danger); }
+.controls { display: flex; gap: 8px; margin-bottom: 22px; }
+.btn {
+    flex: 1; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); color: #0d1412; border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.1); color: #0d1412; }
+
+.howto { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 0.9rem; color: var(--muted); align-self: start; }
+.howto h2 { font-size: 0.95rem; color: var(--text); margin: 0 0 8px; }
+.howto ol { margin: 0 0 12px; padding-left: 1.2rem; }
+.howto li { margin-bottom: 6px; }
+.howto strong { color: var(--text); }
+kbd { background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 0.8rem; color: var(--text); font-family: inherit; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
+.legend i { display: inline-block; background: var(--muted); }
+.lg-jug { width: 18px; height: 12px; border-radius: 50%; }
+.lg-sloper { width: 14px; height: 14px; border-radius: 50%; }
+.lg-crimp { width: 16px; height: 6px; border-radius: 3px; }
+
+.canvas-wrap {
+    position: relative;
+    width: min(100%, calc((100vh - 48px) * 2 / 3));
+    min-width: 300px;
+    aspect-ratio: 2 / 3;
+}
+canvas {
+    display: block; width: 100%; height: 100%;
+    border-radius: 16px; border: 1px solid var(--line);
+    touch-action: none; cursor: default;
+}
+.overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 12, 14, 0.72); border-radius: 16px; backdrop-filter: blur(2px);
+}
+.overlay[hidden] { display: none; }
+.overlay-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 26px 28px; text-align: center; width: min(86%, 340px);
+}
+.overlay-card h2 { margin: 0 0 6px; font-size: 1.6rem; letter-spacing: -0.02em; }
+.overlay-card p { margin: 0 0 6px; color: var(--muted); }
+.overlay-card .newbest { color: var(--accent); font-weight: 600; }
+.overlay-card .btns { display: flex; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 860px) {
+    .app {
+        grid-template-columns: 1fr;
+        grid-template-areas: "panel" "stage" "howto";
+        gap: 18px;
+        padding: 16px;
+    }
+    .canvas-wrap { width: 100%; max-width: 560px; min-width: 0; }
+    .controls { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+    <section class="panel" aria-label="Game controls">
+        <a class="back" href="scratch.html">← Back to the climbing page</a>
+        <h1>Send It</h1>
+        <p class="sub">A limb-by-limb climbing game</p>
+
+        <p class="label">Route</p>
+        <div class="grades" id="grades"></div>
+
+        <div class="stats">
+            <div class="stat"><div class="v" id="moves">0</div><div class="k">Moves</div></div>
+            <div class="stat"><div class="v" id="time">0:00.0</div><div class="k">Time</div></div>
+            <div class="stat"><div class="v" id="height">0%</div><div class="k">Height</div></div>
+        </div>
+        <p class="best" id="best">Best: none yet</p>
+
+        <div class="stamina-head"><p class="label">Stamina</p><span class="tag" id="restTag"></span></div>
+        <div class="bar" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" id="bar"><div class="bar-fill" id="barFill"></div></div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+
+        <div class="controls">
+            <button class="btn" id="letGo" type="button">Let go <kbd>L</kbd></button>
+            <button class="btn" id="restart" type="button">Restart <kbd>R</kbd></button>
+        </div>
+    </section>
+
+    <section class="howto" aria-label="How to play">
+        <h2>How to play</h2>
+        <ol>
+            <li><strong>Click a hand or foot</strong> to select it (or press <kbd>1</kbd>–<kbd>4</kbd>: left hand, right hand, left foot, right foot).</li>
+            <li>The shaded circle shows its reach. <strong>Holds ringed in teal</strong> are reachable. Click one to move the limb there.</li>
+            <li><strong>Keep 3 points of contact.</strong> If a limb is hanging and you move or release another one, you fall.</li>
+            <li><strong>Stamina</strong> drains over time, faster on crimps, slopers, and wide stretches. Rest with both hands on big jugs, or let go of one hand (<kbd>L</kbd>) to shake it out while your other hand is on a jug.</li>
+            <li><strong>Get both hands on the TOP hold</strong> to send the route.</li>
+        </ol>
+        <ul class="legend" aria-label="Hold types">
+            <li><i class="lg-jug"></i>Jug (rest)</li>
+            <li><i class="lg-sloper"></i>Sloper</li>
+            <li><i class="lg-crimp"></i>Crimp</li>
+        </ul>
+    </section>
+
+    <main class="stage">
+        <div class="canvas-wrap">
+            <canvas id="wall" width="600" height="900" aria-label="Climbing wall. Click a limb, then click a hold."></canvas>
+            <div class="overlay" id="overlay" hidden>
+                <div class="overlay-card" role="dialog" aria-live="assertive">
+                    <h2 id="ovTitle"></h2>
+                    <div id="ovBody"></div>
+                    <div class="btns" id="ovBtns"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------------- Constants ---------------- */
+const W = 600, H = 900;
+const ARM = 70, LEG = 86, TORSO = 58, SHOULDER_W = 26, HIP_W = 18;
+const CFG = { reachSlack: 40 };
+const MIN_EXT = 0.4, HAND_BELOW = 30, FOOT_ABOVE = 6;   // how far the body can shift to help a limb reach
+const ACCENT = '#6fc2b0';
+const START_Y = 625;
+
+const LIMBS = [
+    { name: 'Left hand',  arm: true,  side: -1, len: ARM },
+    { name: 'Right hand', arm: true,  side:  1, len: ARM },
+    { name: 'Left foot',  arm: false, side: -1, len: LEG },
+    { name: 'Right foot', arm: false, side:  1, len: LEG }
+];
+
+const GRADES = {
+    V0: { label: 'Warm-up',  color: '#5cc98a', colorName: 'Green', seed: 11,
+          step: [46, 56], spread: [50, 100], types: { jug: 0.75, sloper: 0.15, crimp: 0.10 },
+          feet: 2, decoys: 10, size: 1.15, drain: 0.2 },
+    V2: { label: 'Steady',   color: '#5aa9e6', colorName: 'Blue',  seed: 1,
+          step: [54, 62], spread: [70, 120], types: { jug: 0.40, sloper: 0.30, crimp: 0.30 },
+          feet: 1, decoys: 6, size: 1.0, drain: 0.25 },
+    V4: { label: 'Pumpy',    color: '#e5675b', colorName: 'Red',   seed: 13,
+          step: [60, 68], spread: [90, 140], types: { jug: 0.15, sloper: 0.35, crimp: 0.50 },
+          feet: 0, decoys: 3, size: 0.85, drain: 0.3 }
+};
+
+/* ---------------- Small helpers ---------------- */
+const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y });
+const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+const mul = (a, s) => ({ x: a.x * s, y: a.y * s });
+const len = a => Math.hypot(a.x, a.y);
+const norm = a => { const l = Math.hypot(a.x, a.y) || 1; return { x: a.x / l, y: a.y / l }; };
+const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+function mulberry32(a) {
+    return function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}
+
+function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+    r = Math.round(r + (t - r) * p); g = Math.round(g + (t - g) * p); b = Math.round(b + (t - b) * p);
+    return `rgb(${r},${g},${b})`;
+}
+
+function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+}
+
+/* ---------------- Route generation ---------------- */
+function buildRoute(key) {
+    const g = GRADES[key];
+    const rnd = mulberry32(g.seed);
+    const R = (a, b) => a + (b - a) * rnd();
+    const holds = [];
+    const sizeOf = t => ({ jug: 15, sloper: 14, crimp: 8, foot: 6.5 })[t] * g.size;
+    const addHold = (x, y, type, extra = {}) => {
+        holds.push(Object.assign({ x, y, type, r: type === 'top' ? 0 : sizeOf(type), rot: R(-0.6, 0.6) }, extra));
+        return holds.length - 1;
+    };
+    const farFromAll = (x, y, d) => holds.every(h => Math.hypot(h.x - x, h.y - y) > d);
+    const pick = () => {
+        const u = rnd(); let acc = 0;
+        for (const [t, p] of Object.entries(g.types)) { acc += p; if (u < acc) return t; }
+        return 'jug';
+    };
+
+    // Start: two hand jugs and two foot jugs
+    addHold(258, START_Y, 'jug', { start: 'hand' });
+    addHold(342, START_Y, 'jug', { start: 'hand' });
+    addHold(265, 795, 'jug', { start: 'foot' });
+    addHold(335, 795, 'jug', { start: 'foot' });
+    addHold(R(238, 268), R(700, 720), 'foot');
+    addHold(R(332, 362), R(700, 720), 'foot');
+
+    // Main line of holds zig-zagging up the wall
+    const spine = [];
+    let cx = 300, y = START_Y - R(...g.step), side = rnd() < 0.5 ? -1 : 1;
+    while (y > 165) {
+        cx = clamp(cx + R(-25, 25), 180, 420);
+        const x = clamp(cx + side * R(...g.spread) / 2, 60, 540);
+        spine.push(addHold(x, y, pick(), { spine: true }));
+        y -= R(...g.step);
+        side = -side;
+    }
+    const top = addHold(clamp(cx + R(-20, 20), 200, 400), 95, 'top', { w: 84, h: 20, rot: 0 });
+
+    // Extra foot chips between main holds (fewer on harder grades)
+    for (let k = 0; k < spine.length - 1; k++) {
+        for (let f = 0; f < g.feet; f++) {
+            const a = holds[spine[k]], b = holds[spine[k + 1]];
+            const x = clamp((a.x + b.x) / 2 + R(-60, 60), 60, 540), yy = (a.y + b.y) / 2 + R(-10, 10);
+            if (farFromAll(x, yy, 30)) addHold(x, yy, 'foot');
+        }
+    }
+
+    // Decoy holds that are not part of the main line
+    for (let n = 0, tries = 0; n < g.decoys && tries < 500; tries++) {
+        const x = R(60, 540), yy = R(150, 760);
+        if (farFromAll(x, yy, 48)) { addHold(x, yy, pick(), { decoy: true }); n++; }
+    }
+    return { holds, top, key };
+}
+
+/* ---------------- Body solver ---------------- */
+function anchorsFor(c, dir) {
+    const perp = { x: -dir.y, y: dir.x };
+    const S = add(c, mul(dir, TORSO / 2));
+    const Hp = sub(c, mul(dir, TORSO / 2));
+    return {
+        S, H: Hp, perp,
+        a: [
+            sub(S, mul(perp, SHOULDER_W / 2)), add(S, mul(perp, SHOULDER_W / 2)),
+            sub(Hp, mul(perp, HIP_W / 2)), add(Hp, mul(perp, HIP_W / 2))
+        ]
+    };
+}
+
+// Place the torso so every attached limb (non-null point) is within reach.
+function solvePose(pts) {
+    const hands = [pts[0], pts[1]].filter(Boolean), feet = [pts[2], pts[3]].filter(Boolean);
+    const avg = arr => arr.reduce((s, p) => add(s, mul(p, 1 / arr.length)), { x: 0, y: 0 });
+    let avgH = hands.length ? avg(hands) : null, avgF = feet.length ? avg(feet) : null;
+    if (!avgH) avgH = add(avgF, { x: 0, y: -170 });
+    if (!avgF) avgF = add(avgH, { x: 0, y: 170 });
+    const raw = norm(sub(avgH, avgF));
+    const dir = norm({ x: raw.x * 0.55, y: raw.y * 0.55 - 0.45 });
+    let c = add(lerp(avgH, avgF, 0.5), { x: 0, y: 14 });
+
+    for (let k = 0; k < 60; k++) {
+        const an = anchorsFor(c, dir);
+        let moved = 0;
+        for (let i = 0; i < 4; i++) {
+            if (!pts[i]) continue;
+            const v = sub(pts[i], an.a[i]), d = len(v), L = LIMBS[i].len;
+            if (d > L) { c = add(c, mul(v, (d - L) / d * 0.5)); moved += d - L; }
+            else if (d < L * MIN_EXT && d > 0.001) {           // limb can't fold flat: push body away
+                c = sub(c, mul(v, (L * MIN_EXT - d) / d * 0.5)); moved += L * MIN_EXT - d;
+            }
+            if (LIMBS[i].arm && pts[i].y > an.S.y + HAND_BELOW) {      // body drops so hand stays high
+                const e = pts[i].y - an.S.y - HAND_BELOW; c = add(c, { x: 0, y: e * 0.5 }); moved += e;
+            }
+            if (!LIMBS[i].arm && pts[i].y < an.H.y - FOOT_ABOVE) {     // body rises over a high foot
+                const e = an.H.y - FOOT_ABOVE - pts[i].y; c = add(c, { x: 0, y: -e * 0.5 }); moved += e;
+            }
+        }
+        if (moved < 0.01) break;
+    }
+    const an = anchorsFor(c, dir);
+    const ext = [0, 0, 0, 0], lat = [0, 0, 0, 0];
+    let ok = true;
+    for (let i = 0; i < 4; i++) {
+        if (!pts[i]) continue;
+        ext[i] = len(sub(pts[i], an.a[i])) / LIMBS[i].len;
+        lat[i] = Math.abs(pts[i].x - an.a[i].x) / LIMBS[i].len;
+        if (ext[i] > 1.02 || ext[i] < MIN_EXT - 0.03) ok = false;
+        if (LIMBS[i].arm && pts[i].y > an.S.y + HAND_BELOW + 3) ok = false;   // hands stay near or above shoulders
+        if (!LIMBS[i].arm && pts[i].y < an.H.y - FOOT_ABOVE - 3) ok = false;  // feet stay at or below hips
+    }
+    return { c, dir, an, ext, lat, ok };
+}
+
+// Where a limb sits on a hold (two limbs on one hold sit side by side)
+function holdPoint(holds, assign, i, h) {
+    const hold = holds[h];
+    const sharers = [];
+    for (let j = 0; j < 4; j++) if (assign[j] === h) sharers.push(j);
+    if (!sharers.includes(i)) sharers.push(i);
+    if (sharers.length < 2) return { x: hold.x, y: hold.y };
+    sharers.sort((a, b) => LIMBS[a].side - LIMBS[b].side || a - b);
+    const spread = hold.type === 'top' ? 18 : 7;
+    return { x: hold.x + (sharers.indexOf(i) === 0 ? -spread : spread), y: hold.y };
+}
+
+function pointsFor(holds, assign) {
+    return assign.map((h, i) => h >= 0 ? holdPoint(holds, assign, i, h) : null);
+}
+
+function canReach(route, assign, i, h, cur) {
+    if (assign[i] === h) return false;
+    let count = 0;
+    for (let j = 0; j < 4; j++) if (j !== i && assign[j] === h) count++;
+    if (count >= 2) return false;
+    const hold = route.holds[h];
+    const a = cur.an.a[i];
+    if (Math.hypot(hold.x - a.x, hold.y - a.y) > LIMBS[i].len + CFG.reachSlack) return false;
+    const na = assign.slice(); na[i] = h;
+    return solvePose(pointsFor(route.holds, na)).ok;
+}
+
+// Two-bone IK: elbow / knee position
+function ikJoint(a, p, L, side, arm) {
+    let v = sub(p, a), d = len(v);
+    const max = L * 0.995;
+    let e = p;
+    if (d > max) { e = add(a, mul(v, max / d)); v = sub(e, a); d = max; }
+    if (d < 0.001) return { j: { x: a.x + side * L / 2, y: a.y }, e };
+    const l = L / 2, h = Math.sqrt(Math.max(0, l * l - (d / 2) * (d / 2)));
+    let n = { x: -v.y / d, y: v.x / d };
+    const score = n.x * side + (arm ? 0.6 * n.y : 0);
+    if (score < 0) n = { x: -n.x, y: -n.y };
+    const m = lerp(a, e, 0.5);
+    return { j: add(m, mul(n, h)), e };
+}
+
+/* ---------------- Canvas setup ---------------- */
+const canvas = document.getElementById('wall');
+const ctx = canvas.getContext('2d');
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+canvas.width = W * dpr; canvas.height = H * dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+function drawHold(c, h, color) {
+    c.save();
+    c.translate(h.x, h.y);
+    c.rotate(h.rot);
+    c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 6; c.shadowOffsetY = 3;
+    const r = h.r;
+    if (h.type === 'jug') {
+        const g = c.createRadialGradient(-r * 0.4, -r * 0.5, r * 0.2, 0, 0, r * 1.4);
+        g.addColorStop(0, shade(color, 0.35)); g.addColorStop(0.6, color); g.addColorStop(1, shade(color, -0.35));
+        c.fillStyle = g;
+        c.beginPath(); c.ellipse(0, 0, r * 1.3, r * 0.95, 0, 0, Math.PI * 2); c.fill();
+        c.shadowColor = 'transparent';
+        c.fillStyle = shade(color, -0.5);
+        c.beginPath(); c.ellipse(0, r * 0.22, r * 0.85, r * 0.38, 0, 0, Math.PI * 2); c.fill();
+    } else if (h.type === 'sloper') {
+        const g = c.createRadialGradient(-r * 0.45, -r * 0.45, r * 0.1, 0, 0, r * 1.25);
+        g.addColorStop(0, shade(color, 0.45)); g.addColorStop(0.55, color); g.addColorStop(1, shade(color, -0.45));
+        c.fillStyle = g;
+        c.beginPath(); c.arc(0, 0, r * 1.2, 0, Math.PI * 2); c.fill();
+    } else if (h.type === 'crimp') {
+        c.fillStyle = color;
+        rr(c, -r * 1.5, -r * 0.5, r * 3, r * 1.0, r * 0.4); c.fill();
+        c.shadowColor = 'transparent';
+        c.fillStyle = shade(color, 0.35);
+        rr(c, -r * 1.35, -r * 0.45, r * 2.7, r * 0.3, r * 0.15); c.fill();
+    } else if (h.type === 'foot') {
+        c.fillStyle = color;
+        c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+    } else if (h.type === 'top') {
+        const g = c.createLinearGradient(0, -h.h / 2, 0, h.h / 2);
+        g.addColorStop(0, shade(color, 0.3)); g.addColorStop(1, shade(color, -0.35));
+        c.fillStyle = g;
+        rr(c, -h.w / 2, -h.h / 2, h.w, h.h, 9); c.fill();
+        c.shadowColor = 'transparent';
+        c.fillStyle = shade(color, -0.55);
+        rr(c, -h.w / 2 + 8, -2, h.w - 16, 7, 3); c.fill();
+    }
+    c.shadowColor = 'transparent';
+    if (h.type !== 'top' && h.type !== 'foot') {
+        c.fillStyle = shade(color, -0.65);
+        c.beginPath(); c.arc(0, h.type === 'jug' ? -r * 0.35 : 0, 1.8, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+}
+
+function tape(c, x, y, text) {
+    c.save();
+    c.translate(x, y); c.rotate(-0.06);
+    c.fillStyle = 'rgba(240,238,230,0.92)';
+    const w = Math.max(16, c.measureText(text).width + 10);
+    c.fillRect(-w / 2, -9, w, 18);
+    c.fillStyle = '#1b1d20';
+    c.font = '700 11px Inter, Arial, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(text, 0, 1);
+    c.restore();
+}
+
+function renderWall(route) {
+    const g = GRADES[route.key];
+    const off = document.createElement('canvas');
+    off.width = W * dpr; off.height = H * dpr;
+    const c = off.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rnd = mulberry32(99);
+
+    const base = c.createLinearGradient(0, 0, 0, H);
+    base.addColorStop(0, '#2c3035'); base.addColorStop(1, '#1e2125');
+    c.fillStyle = base; c.fillRect(0, 0, W, H);
+
+    // texture speckle
+    for (let i = 0; i < 2600; i++) {
+        c.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.12)';
+        c.fillRect(rnd() * W, rnd() * H, 1.5, 1.5);
+    }
+    // plywood panel seams
+    c.strokeStyle = 'rgba(0,0,0,0.4)'; c.lineWidth = 2;
+    for (const x of [200, 400]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 860); c.stroke(); }
+    for (const y of [300, 600]) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    // t-nut bolt holes
+    c.fillStyle = 'rgba(0,0,0,0.45)';
+    for (let y = 25; y < 860; y += 50) for (let x = 25; x < W; x += 50) {
+        c.beginPath(); c.arc(x, y, 1.7, 0, Math.PI * 2); c.fill();
+    }
+    // chalk marks around holds
+    for (const h of route.holds) {
+        const rad = h.type === 'top' ? 50 : h.r * 2.4;
+        const cg = c.createRadialGradient(h.x, h.y + 3, 0, h.x, h.y + 3, rad);
+        cg.addColorStop(0, 'rgba(255,255,255,0.10)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = cg; c.beginPath(); c.arc(h.x, h.y + 3, rad, 0, Math.PI * 2); c.fill();
+    }
+    // floor / crash pad
+    const pad = c.createLinearGradient(0, 860, 0, H);
+    pad.addColorStop(0, '#2a3340'); pad.addColorStop(1, '#1a2028');
+    c.fillStyle = pad; c.fillRect(0, 860, W, 40);
+    c.fillStyle = 'rgba(255,255,255,0.06)'; c.fillRect(0, 860, W, 2);
+
+    // holds
+    for (const h of route.holds) drawHold(c, h, g.color);
+    c.font = '700 11px Inter, Arial, sans-serif';
+    for (const h of route.holds) if (h.start === 'hand') tape(c, h.x + (h.x < 300 ? -1 : 1) * (h.r + 22), h.y, 'S');
+    const top = route.holds[route.top];
+    tape(c, top.x, top.y - 24, 'TOP');
+
+    // route label
+    c.fillStyle = 'rgba(232,234,237,0.55)';
+    c.font = '600 13px Inter, Arial, sans-serif';
+    c.textAlign = 'left';
+    c.fillText(`${route.key} · ${g.colorName} · ${g.label}`, 16, 26);
+    return off;
+}
+
+/* ---------------- Game state ---------------- */
+const $ = id => document.getElementById(id);
+const ui = {
+    moves: $('moves'), time: $('time'), height: $('height'), best: $('best'),
+    barFill: $('barFill'), bar: $('bar'), restTag: $('restTag'), status: $('status'),
+    overlay: $('overlay'), ovTitle: $('ovTitle'), ovBody: $('ovBody'), ovBtns: $('ovBtns'), grades: $('grades')
+};
+let G = null;
+
+const bestKey = k => `sendit-best-${k}`;
+function loadBest(k) {
+    try { return JSON.parse(localStorage.getItem(bestKey(k))); } catch (e) { return null; }
+}
+function saveBest(k, rec) {
+    try { localStorage.setItem(bestKey(k), JSON.stringify(rec)); } catch (e) { /* storage blocked */ }
+}
+const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+
+function setStatus(text, warn = false) {
+    ui.status.textContent = text;
+    ui.status.classList.toggle('warn', warn);
+}
+
+function newGame(key) {
+    const route = buildRoute(key);
+    G = {
+        key, route,
+        assign: [0, 1, 2, 3],
+        selected: -1, valid: new Set(),
+        moves: 0, time: 0, timerOn: false, stamina: 100,
+        phase: 'play', anim: null, fall: null, particles: [],
+        hoverHold: -1, hoverLimb: -1, restLabel: '', flash: null,
+        wall: renderWall(route), lowest: START_Y
+    };
+    G.pos = G.assign.map((h, i) => holdPoint(route.holds, G.assign, i, h));
+    G.logic = solvePose(pointsFor(route.holds, G.assign));
+    G.body = { c: { ...G.logic.c }, dir: { ...G.logic.dir } };
+    ui.overlay.hidden = true;
+    for (const b of ui.grades.children) b.setAttribute('aria-pressed', String(b.dataset.grade === key));
+    showBest();
+    setStatus('Click a hand or foot to select it, or press 1–4.');
+}
+
+function showBest() {
+    const b = loadBest(G.key);
+    ui.best.textContent = b ? `Best on ${G.key}: ${b.moves} moves · ${fmt(b.time)}` : `Best on ${G.key}: none yet`;
+}
+
+function attachedPoints() {
+    return G.assign.map((h, i) => h >= 0 ? holdPoint(G.route.holds, G.assign, i, h) : null);
+}
+function refreshLogic() { G.logic = solvePose(attachedPoints()); }
+function danglingLimbs() { return [0, 1, 2, 3].filter(i => G.assign[i] < 0 && !(G.anim && G.anim.i === i)); }
+
+function computeValid() {
+    G.valid = new Set();
+    if (G.selected < 0) return;
+    G.route.holds.forEach((h, idx) => {
+        if (canReach(G.route, G.assign, G.selected, idx, G.logic)) G.valid.add(idx);
+    });
+}
+
+function select(i) {
+    G.selected = i;
+    computeValid();
+    const others = danglingLimbs().filter(j => j !== i);
+    const n = G.valid.size;
+    if (others.length) {
+        setStatus(`Careful: your ${LIMBS[others[0]].name.toLowerCase()} is hanging. Moving the ${LIMBS[i].name.toLowerCase()} now leaves only 2 points of contact.`, true);
+    } else if (n === 0) {
+        setStatus(`${LIMBS[i].name} selected. Nothing in reach. Try moving a different limb first.`, true);
+    } else {
+        setStatus(`${LIMBS[i].name} selected. ${n} hold${n === 1 ? '' : 's'} in reach.`);
+    }
+}
+function deselect() { G.selected = -1; G.valid = new Set(); }
+
+function startTimer() { if (!G.timerOn) G.timerOn = true; }
+
+function tryMove(i, h) {
+    startTimer();
+    const others = danglingLimbs().filter(j => j !== i);
+    if (others.length) {
+        G.moves++;
+        startFall(`You moved your ${LIMBS[i].name.toLowerCase()} while your ${LIMBS[others[0]].name.toLowerCase()} was hanging. That's only 2 points of contact.`);
+        return;
+    }
+    const na = G.assign.slice(); na[i] = h;
+    const to = holdPoint(G.route.holds, na, i, h);
+    G.anim = { i, h, from: { ...G.pos[i] }, to, t: 0, dur: 0.28 };
+    G.assign[i] = -1;
+    deselect();
+    refreshLogic();
+}
+
+function finishMove() {
+    const { i, h, to } = G.anim;
+    G.assign[i] = h;
+    G.pos[i] = { ...to };
+    G.anim = null;
+    G.moves++;
+    G.stamina = Math.max(0, G.stamina - 0.5);
+    refreshLogic();
+    puff(to);
+    const holds = G.route.holds;
+    if (G.assign[0] === G.route.top && G.assign[1] === G.route.top) { win(); return; }
+    const t = holds[h].type;
+    const tip = LIMBS[i].arm
+        ? ({ jug: 'Good jug.', sloper: 'Sloper: keep your weight under it.', crimp: 'Crimp: that drains fast.', foot: 'Tiny foothold as a handhold: ouch.', top: 'One hand on top! Match it.' })[t]
+        : 'Foot set.';
+    setStatus(`${tip} Pick your next limb.`);
+}
+
+function letGo() {
+    if (G.phase !== 'play' || G.anim) return;
+    if (G.selected < 0) { setStatus('Select a limb first, then press Let go.', true); return; }
+    const i = G.selected;
+    if (G.assign[i] < 0) { setStatus(`Your ${LIMBS[i].name.toLowerCase()} is already hanging.`, true); return; }
+    startTimer();
+    const others = danglingLimbs();
+    if (others.length) {
+        startFall(`You let go with a second limb. Two points of contact isn't enough.`);
+        return;
+    }
+    G.assign[i] = -1;
+    refreshLogic();
+    computeValid();
+    setStatus(LIMBS[i].arm
+        ? `${LIMBS[i].name} is hanging. Shaking out recovers stamina if your other hand is on a jug. Click a hold to grab back on.`
+        : `${LIMBS[i].name} is hanging. Click a hold to place it again.`);
+}
+
+function startFall(reason) {
+    G.phase = 'falling';
+    G.timerOn = false;
+    deselect();
+    G.fall = { t: 0, y: 0, vy: -120, ang: 0, spin: (Math.random() < 0.5 ? -1 : 1) * 2.4, fig: buildFigure(), reason };
+    setStatus('Falling!', true);
+}
+
+function win() {
+    G.phase = 'won';
+    G.timerOn = false;
+    deselect();
+    const prev = loadBest(G.key);
+    const rec = { moves: G.moves, time: Math.round(G.time * 10) / 10 };
+    const isBest = !prev || rec.moves < prev.moves || (rec.moves === prev.moves && rec.time < prev.time);
+    if (isBest) saveBest(G.key, rec);
+    showBest();
+    for (let k = 0; k < 4; k++) puff(lerp(G.pos[0], G.pos[1], 0.5), 18);
+    setStatus(`Sent ${G.key}!`);
+    const keys = Object.keys(GRADES);
+    const next = keys[keys.indexOf(G.key) + 1];
+    showOverlay('Route sent!',
+        `<p>${G.key} in <strong>${rec.moves} moves</strong> · ${fmt(rec.time)}</p>` +
+        (isBest ? '<p class="newbest">New personal best!</p>' : `<p>Best: ${prev.moves} moves · ${fmt(prev.time)}</p>`),
+        [['Climb again', () => newGame(G.key), !next], ...(next ? [[`Try ${next} →`, () => newGame(next), true]] : [])]);
+}
+
+function showOverlay(title, html, buttons) {
+    ui.ovTitle.textContent = title;
+    ui.ovBody.innerHTML = html;
+    ui.ovBtns.innerHTML = '';
+    buttons.forEach(([label, fn, primary]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn' + (primary ? ' primary' : '');
+        b.textContent = label; b.addEventListener('click', fn);
+        ui.ovBtns.appendChild(b);
+    });
+    ui.overlay.hidden = false;
+    const first = ui.ovBtns.querySelector('.primary') || ui.ovBtns.firstChild;
+    if (first) first.focus();
+}
+
+function puff(p, n = 10) {
+    for (let k = 0; k < n; k++) {
+        const a = Math.random() * Math.PI * 2, s = 20 + Math.random() * 50;
+        G.particles.push({ x: p.x, y: p.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 10, life: 0.6 + Math.random() * 0.4, t: 0 });
+    }
+}
+
+/* ---------------- Stamina ---------------- */
+function staminaRate() {
+    const g = GRADES[G.key], holds = G.route.holds, L = G.logic;
+    const isGood = h => h >= 0 && (holds[h].type === 'jug' || holds[h].type === 'top');
+    const dangling = danglingLimbs();
+    // "strain" = how wide the position is: arms reaching far sideways, legs near full extension
+    let strain = 0;
+    let drain = g.drain;
+    for (let i = 0; i < 4; i++) {
+        const h = G.assign[i];
+        if (h < 0) continue;
+        const t = holds[h].type;
+        drain += LIMBS[i].arm
+            ? ({ jug: 0, top: 0, sloper: 0.18, crimp: 0.28, foot: 0.6 })[t]
+            : ({ jug: 0, top: 0, sloper: 0.05, crimp: 0.05, foot: 0.05 })[t];
+        const s = LIMBS[i].arm ? Math.max(0, L.lat[i] - 0.55) * 2.2 : Math.max(0, L.ext[i] - 0.85) * 4;
+        strain = Math.max(strain, s);
+        drain += s * 1.6;
+    }
+    if (!G.anim && dangling.length === 0 && isGood(G.assign[0]) && isGood(G.assign[1]) && strain < 0.15) {
+        return { rate: 4, label: 'Resting on jugs' };
+    }
+    if (!G.anim && dangling.length === 1 && dangling[0] < 2) {
+        const other = 1 - dangling[0];
+        if (isGood(G.assign[other]) && G.assign[2] >= 0 && G.assign[3] >= 0 && strain < 0.25) {
+            return { rate: 7, label: 'Shaking out' };
+        }
+    }
+    if (dangling.length) drain += 3;
+    return { rate: -drain, label: drain > 1.0 ? 'Wide stretch!' : '' };
+}
+
+/* ---------------- Figure ---------------- */
+function buildFigure() {
+    const an = anchorsFor(G.body.c, G.body.dir);
+    const limbs = LIMBS.map((L, i) => {
+        const a = an.a[i];
+        const k = ikJoint(a, G.pos[i], L.len, L.side, L.arm);
+        return { a, j: k.j, e: k.e };
+    });
+    return { S: an.S, H: an.H, a: an.a, limbs, head: add(an.S, mul(G.body.dir, 19)), dir: G.body.dir };
+}
+
+function hangPoint(i, an) {
+    const a = an.a[i], L = LIMBS[i];
+    return add(a, { x: L.side * (L.arm ? 8 : 12), y: L.len * 0.93 });
+}
+
+/* ---------------- Update ---------------- */
+let last = performance.now();
+function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    update(dt, now / 1000);
+    draw(now / 1000);
+    requestAnimationFrame(frame);
+}
+
+function update(dt) {
+    const holds = G.route.holds;
+    if (G.phase === 'play') {
+        if (G.anim) {
+            G.anim.t += dt / G.anim.dur;
+            const t = Math.min(1, G.anim.t);
+            const p = lerp(G.anim.from, G.anim.to, ease(t));
+            p.y -= Math.sin(Math.PI * t) * 10;
+            G.pos[G.anim.i] = p;
+            if (G.anim.t >= 1) finishMove();
+        }
+        if (G.phase === 'play') {
+            // attached limbs slide to their spot on the hold; hanging limbs dangle
+            const an = anchorsFor(G.body.c, G.body.dir);
+            for (let i = 0; i < 4; i++) {
+                if (G.anim && G.anim.i === i) continue;
+                const target = G.assign[i] >= 0 ? holdPoint(holds, G.assign, i, G.assign[i]) : hangPoint(i, an);
+                G.pos[i] = lerp(G.pos[i], target, 1 - Math.exp(-dt * (G.assign[i] >= 0 ? 18 : 8)));
+            }
+            if (G.timerOn) {
+                G.time += dt;
+                const s = staminaRate();
+                G.restLabel = s.label;
+                G.stamina = clamp(G.stamina + s.rate * dt, 0, 100);
+                if (G.stamina <= 0) startFall('Your stamina ran out. Rest on jugs or shake out before you get pumped.');
+            }
+        }
+        // body follows the solved pose smoothly
+        const k = 1 - Math.exp(-dt * 12);
+        G.body.c = lerp(G.body.c, G.logic.c, k);
+        G.body.dir = norm(lerp(G.body.dir, G.logic.dir, k));
+    } else if (G.phase === 'falling') {
+        const f = G.fall;
+        f.t += dt; f.vy += 1500 * dt; f.y += f.vy * dt; f.ang += f.spin * dt;
+        if (f.t > 1.3) {
+            G.phase = 'fell';
+            setStatus('You fell. Press R or Try again.', true);
+            showOverlay('You fell', `<p>${f.reason}</p>`, [['Try again', () => newGame(G.key), true]]);
+        }
+    }
+    // particles
+    G.particles = G.particles.filter(p => (p.t += dt) < p.life);
+    for (const p of G.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.92; p.vy = p.vy * 0.92 + 20 * dt; }
+    if (G.flash) { G.flash.t += dt; if (G.flash.t > 0.5) G.flash = null; }
+
+    // HUD
+    ui.moves.textContent = G.moves;
+    ui.time.textContent = fmt(G.time);
+    const handY = Math.min(G.pos[0].y, G.pos[1].y);
+    const top = holds[G.route.top];
+    ui.height.textContent = `${Math.round(clamp((START_Y - handY) / (START_Y - top.y), 0, 1) * 100)}%`;
+    const s = G.stamina;
+    ui.barFill.style.width = `${s}%`;
+    ui.barFill.style.backgroundColor = s > 50 ? ACCENT : s > 25 ? '#e0b458' : '#e5675b';
+    ui.bar.setAttribute('aria-valuenow', Math.round(s));
+    ui.restTag.textContent = G.phase === 'play' ? G.restLabel : '';
+    ui.restTag.style.color = G.restLabel === 'Wide stretch!' ? '#e5675b' : ACCENT;
+}
+
+/* ---------------- Draw ---------------- */
+function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(G.wall, 0, 0, W, H);
+    const holds = G.route.holds;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+
+    // reach circle + reachable holds
+    if (G.phase === 'play' && G.selected >= 0) {
+        const an = G.logic.an;
+        const a = an.a[G.selected];
+        ctx.save();
+        ctx.fillStyle = 'rgba(111,194,176,0.07)';
+        ctx.strokeStyle = 'rgba(111,194,176,0.45)';
+        ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(a.x, a.y, LIMBS[G.selected].len + CFG.reachSlack, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+        for (const idx of G.valid) {
+            const h = holds[idx];
+            ctx.save();
+            ctx.strokeStyle = ACCENT;
+            ctx.globalAlpha = idx === G.hoverHold ? 1 : 0.55 + 0.45 * pulse;
+            ctx.lineWidth = idx === G.hoverHold ? 3.5 : 2.5;
+            ctx.beginPath();
+            if (h.type === 'top') { rr(ctx, h.x - h.w / 2 - 6, h.y - h.h / 2 - 6, h.w + 12, h.h + 12, 12); }
+            else ctx.arc(h.x, h.y, Math.max(12, h.r * 1.35) + 5, 0, Math.PI * 2);
+            ctx.stroke();
+            if (idx === G.hoverHold) { ctx.fillStyle = 'rgba(111,194,176,0.18)'; ctx.fill(); }
+            ctx.restore();
+        }
+    }
+    // out-of-reach flash
+    if (G.flash) {
+        const h = holds[G.flash.h];
+        ctx.save();
+        ctx.strokeStyle = '#e5675b'; ctx.globalAlpha = 1 - G.flash.t / 0.5; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(h.x, h.y, (h.w ? h.w / 2 : Math.max(12, h.r * 1.35)) + 6, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+    }
+
+    // climber
+    if (G.phase === 'falling' || G.phase === 'fell') {
+        const f = G.fall;
+        if (f.t < 1.3) {
+            const c = lerp(f.fig.S, f.fig.H, 0.5);
+            ctx.save();
+            ctx.globalAlpha = clamp(1.3 - f.t, 0, 1);
+            ctx.translate(c.x, c.y + f.y); ctx.rotate(f.ang); ctx.translate(-c.x, -c.y);
+            drawFigure(f.fig, t, true);
+            ctx.restore();
+        }
+    } else {
+        drawFigure(buildFigure(), t, false);
+    }
+
+    // chalk particles
+    for (const p of G.particles) {
+        ctx.fillStyle = `rgba(245,245,240,${0.6 * (1 - p.t / p.life)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+}
+
+function drawFigure(f, t, falling) {
+    const BODY = '#e8eaed';
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const limbPath = (i) => {
+        const l = f.limbs[i];
+        ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.j.x, l.j.y); ctx.lineTo(l.e.x, l.e.y);
+    };
+    const drawLimb = (i) => {
+        const sel = !falling && i === G.selected;
+        ctx.save();
+        ctx.strokeStyle = sel ? ACCENT : BODY;
+        if (sel) { ctx.shadowColor = ACCENT; ctx.shadowBlur = 12; }
+        ctx.lineWidth = LIMBS[i].arm ? 6 : 7;
+        limbPath(i); ctx.stroke();
+        // joint dot
+        ctx.fillStyle = sel ? ACCENT : BODY;
+        ctx.beginPath(); ctx.arc(f.limbs[i].j.x, f.limbs[i].j.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        // hand / foot
+        const e = f.limbs[i].e;
+        if (LIMBS[i].arm) {
+            ctx.beginPath(); ctx.arc(e.x, e.y, 5.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+            ctx.fillStyle = sel ? ACCENT : '#b9bec4';
+            ctx.beginPath(); ctx.ellipse(e.x + LIMBS[i].side * 3, e.y, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+    };
+
+    // legs behind torso
+    drawLimb(2); drawLimb(3);
+    // torso
+    ctx.strokeStyle = BODY;
+    ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(f.H.x, f.H.y); ctx.lineTo(f.S.x, f.S.y); ctx.stroke();
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(f.a[0].x, f.a[0].y); ctx.lineTo(f.a[1].x, f.a[1].y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(f.a[2].x, f.a[2].y); ctx.lineTo(f.a[3].x, f.a[3].y); ctx.stroke();
+    // harness + chalk bag
+    ctx.strokeStyle = '#e0a458'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(f.a[2].x, f.a[2].y - 4); ctx.lineTo(f.a[3].x, f.a[3].y - 4); ctx.stroke();
+    // head + helmet
+    ctx.fillStyle = BODY;
+    ctx.beginPath(); ctx.arc(f.head.x, f.head.y, 11, 0, Math.PI * 2); ctx.fill();
+    const ang = Math.atan2(f.dir.y, f.dir.x);
+    ctx.fillStyle = '#e0a458';
+    ctx.beginPath(); ctx.arc(f.head.x, f.head.y, 12, ang - Math.PI / 2, ang + Math.PI / 2); ctx.closePath(); ctx.fill();
+    // arms in front
+    drawLimb(0); drawLimb(1);
+
+    // selection / hover rings on hands and feet
+    if (!falling && G.phase === 'play') {
+        for (let i = 0; i < 4; i++) {
+            const e = f.limbs[i].e;
+            if (i === G.selected) {
+                ctx.strokeStyle = ACCENT; ctx.lineWidth = 2.5; ctx.globalAlpha = 1;
+            } else if (i === G.hoverLimb) {
+                ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.globalAlpha = 1;
+            } else if (G.selected < 0) {
+                ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.25 + 0.25 * (0.5 + 0.5 * Math.sin(t * 4));
+            } else continue;
+            ctx.beginPath(); ctx.arc(e.x, e.y, 14, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+}
+
+/* ---------------- Input ---------------- */
+function toLogical(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+function hitLimb(p) {
+    const f = buildFigure();
+    let best = -1, bd = 22;
+    for (let i = 0; i < 4; i++) {
+        const d = len(sub(p, f.limbs[i].e));
+        if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+}
+function hitHold(p) {
+    const holds = G.route.holds;
+    let best = -1, bd = Infinity;
+    holds.forEach((h, idx) => {
+        let d;
+        if (h.type === 'top') {
+            if (Math.abs(p.x - h.x) < h.w / 2 + 8 && Math.abs(p.y - h.y) < h.h / 2 + 12) d = 0; else return;
+        } else {
+            d = len(sub(p, h));
+            if (d > Math.max(16, h.r * 1.35 + 8)) return;
+        }
+        if (d < bd) { bd = d; best = idx; }
+    });
+    return best;
+}
+
+canvas.addEventListener('pointerdown', e => {
+    if (G.phase !== 'play' || G.anim) return;
+    e.preventDefault();
+    const p = toLogical(e);
+    const limb = hitLimb(p), hold = hitHold(p);
+    if (G.selected >= 0 && hold >= 0 && G.valid.has(hold)) { tryMove(G.selected, hold); return; }
+    if (limb >= 0) {
+        if (limb === G.selected) { deselect(); setStatus('Click a hand or foot to select it.'); }
+        else select(limb);
+        return;
+    }
+    if (G.selected >= 0 && hold >= 0) {
+        G.flash = { h: hold, t: 0 };
+        setStatus(hold === G.assign[G.selected]
+            ? 'That limb is already on this hold.'
+            : 'Out of reach from here. Move your other limbs to get closer.', true);
+        return;
+    }
+    if (G.selected >= 0) { deselect(); setStatus('Click a hand or foot to select it.'); }
+});
+
+canvas.addEventListener('pointermove', e => {
+    if (G.phase !== 'play') { canvas.style.cursor = 'default'; return; }
+    const p = toLogical(e);
+    G.hoverLimb = hitLimb(p);
+    const h = hitHold(p);
+    G.hoverHold = h >= 0 && G.valid.has(h) ? h : -1;
+    canvas.style.cursor = (G.hoverLimb >= 0 || G.hoverHold >= 0) ? 'pointer' : 'default';
+});
+canvas.addEventListener('pointerleave', () => { G.hoverLimb = -1; G.hoverHold = -1; });
+
+document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'r') { newGame(G.key); return; }
+    if (G.phase !== 'play' || G.anim) return;
+    if (['1', '2', '3', '4'].includes(k)) select(Number(k) - 1);
+    else if (k === 'l') letGo();
+    else if (k === 'escape') { deselect(); setStatus('Click a hand or foot to select it.'); }
+});
+
+$('letGo').addEventListener('click', letGo);
+$('restart').addEventListener('click', () => newGame(G.key));
+
+for (const [key, g] of Object.entries(GRADES)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'grade-btn'; b.dataset.grade = key;
+    b.innerHTML = `<span><span class="dot" style="background:${g.color}"></span>${key}</span><small>${g.label}</small>`;
+    b.addEventListener('click', () => newGame(key));
+    ui.grades.appendChild(b);
+}
+
+// exposed for automated route testing
+window.SendIt = { CFG, GRADES, LIMBS, buildRoute, solvePose, pointsFor, canReach };
+
+newGame('V0');
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

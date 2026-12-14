@@ -1,0 +1,446 @@
+/* ==========================================================
+   scratch.css: hand-written stylesheet for scratch.html
+   Theme: rock climbing (chalk, granite, red sandstone)
+   ========================================================== */
+
+/* ---------- Color palette ---------- */
+:root {
+    --granite: #1b201d;      /* page background */
+    --granite-light: #252b27;/* cards */
+    --stone-line: #3a423c;   /* borders */
+    --chalk: #f2efe8;        /* main text */
+    --chalk-dim: #c9c4b8;    /* secondary text */
+    --sandstone: #e08a5a;    /* accent */
+    --sage: #9cbf9a;         /* secondary accent */
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom background color + subtle background image (gradient) */
+body {
+    margin: 0;
+    background-color: var(--granite);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(224, 138, 90, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(156, 191, 154, 0.08), transparent 45%);
+    background-attachment: fixed;
+    color: var(--chalk-dim);                                       /* font color */
+    font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; /* font family */
+    font-size: 1.075rem;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: "Bitter", Georgia, "Times New Roman", serif;     /* font family */
+    color: var(--chalk);                                           /* font color */
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.9rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+strong {
+    color: var(--chalk);
+}
+
+a {
+    color: var(--sandstone);                                       /* font color */
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+    color: #f4b089;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------- Header div ---------- */
+#site-header {
+    position: relative;
+    background-image:
+        linear-gradient(180deg, rgba(20, 24, 21, 0.55) 0%, rgba(27, 32, 29, 1) 100%),
+        url("images/climbing3.jpg");
+    background-size: cover;
+    background-position: center 35%;
+    padding: 5rem 1.5rem 3rem;
+    border-bottom: 1px solid var(--stone-line);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    color: var(--sage);                                            /* font color */
+    margin-bottom: 0.5rem;
+}
+
+#site-header h1 {
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.tagline {
+    max-width: 560px;
+    font-size: 1.2rem;
+    color: var(--chalk);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Table of contents */
+.toc {
+    margin-top: 2rem;
+}
+
+.toc-title {
+    font-family: "Source Sans 3", Arial, sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--chalk-dim);
+    margin-bottom: 0.6rem;
+}
+
+.toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.toc a {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--stone-line);
+    border-radius: 999px;
+    background: rgba(27, 32, 29, 0.75);
+    color: var(--chalk);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.toc a:hover,
+.toc a:focus {
+    border-color: var(--sandstone);
+    color: var(--sandstone);
+}
+
+/* ---------- Two-column layout ---------- */
+.page-grid {
+    max-width: 1100px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Main content div */
+#main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card {
+    background: var(--granite-light);
+    border: 1px solid var(--stone-line);
+    border-radius: 14px;
+    padding: 2rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.card h2::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background: var(--sandstone);
+    vertical-align: middle;
+}
+
+/* Feature photo */
+.feature-photo {
+    margin: 0 0 1.25rem;
+}
+
+.feature-photo img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+figcaption {
+    font-size: 0.9rem;
+    color: var(--chalk-dim);
+    font-style: italic;
+    margin-top: 0.4rem;
+}
+
+/* Nested lists */
+.steps {
+    padding-left: 1.4rem;
+    margin: 0 0 1rem;
+}
+
+.steps > li {
+    margin-bottom: 1.1rem;
+    padding-left: 0.3rem;
+}
+
+.steps > li::marker {
+    color: var(--sandstone);
+    font-family: "Bitter", Georgia, serif;
+    font-weight: 800;
+}
+
+.steps ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    list-style: square;
+}
+
+.steps ul li::marker {
+    color: var(--sage);
+}
+
+/* Grades */
+.grade-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.grade-box {
+    border-left: 3px solid var(--sage);
+    background: rgba(0, 0, 0, 0.15);
+    padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.grade-box p {
+    margin: 0;
+}
+
+/* Responsive YouTube video */
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.gallery figure {
+    margin: 0;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--stone-line);
+}
+
+.back-to-top {
+    margin: 1rem 0 0;
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+/* ---------- Sidebar div ---------- */
+#sidebar {
+    position: sticky;
+    top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.side-box {
+    background: var(--granite-light);
+    border: 1px solid var(--stone-line);
+    border-top: 3px solid var(--sandstone);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.side-box h2 {
+    font-size: 1.2rem;
+}
+
+.lingo {
+    margin: 0;
+}
+
+.lingo dt {
+    color: var(--sandstone);
+    font-weight: 600;
+}
+
+.lingo dd {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+}
+
+.side-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.side-links li + li {
+    margin-top: 0.6rem;
+}
+
+.side-links a {
+    display: block;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--stone-line);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--chalk);
+}
+
+.side-links a:hover,
+.side-links a:focus {
+    border-color: var(--sandstone);
+    color: var(--sandstone);
+}
+
+/* ---------- Full-width Tableau section ---------- */
+.data-section {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1.5rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.data-intro {
+    background: var(--granite-light);
+    border: 1px solid var(--stone-line);
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+    padding: 2rem 2rem 1rem;
+}
+
+.viz-scroll {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid var(--stone-line);
+    border-radius: 0 0 14px 14px;
+    padding: 1rem 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+#viz1797220229301 {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ---------- Footer div ---------- */
+#site-footer {
+    border-top: 1px solid var(--stone-line);
+    background: rgba(0, 0, 0, 0.25);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    color: var(--chalk-dim);
+}
+
+#site-footer a {
+    font-weight: 600;
+    margin: 0 0.4rem;
+}
+
+#site-footer .small {
+    font-size: 0.85rem;
+    margin: 0.5rem 0 0;
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 860px) {
+    .page-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    #site-header {
+        padding-top: 3.5rem;
+    }
+
+    .card {
+        padding: 1.35rem;
+    }
+
+    .grade-row,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .data-intro {
+        padding: 1.35rem 1.35rem 0.75rem;
+    }
+}
